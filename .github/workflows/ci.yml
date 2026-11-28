@@ -25,7 +25,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0
       - name: Neon branch for this PR
         id: neon
-        uses: neondatabase/create-branch-action@6.3.1
+        uses: neondatabase/create-branch-action@v6.4.0
         with:
           project_id: ${{ vars.NEON_PROJECT_ID }}
           branch_name: preview/pr-${{ github.event.pull_request.number }}
