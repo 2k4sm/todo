@@ -1,6 +1,7 @@
 from datetime import datetime
+from typing import cast
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 
 class TaskCreate(BaseModel):
@@ -27,6 +28,12 @@ class TaskRead(BaseModel):
     notes: str | None = None
     due_at: datetime | None = None
     priority: int
-    tags: list[str] = []
+    tags: list[str] = Field(default_factory=list)
+
+    @field_validator("tags", mode="before")
+    @classmethod
+    def _coerce_none_tags(cls, v: object) -> list[str]:
+        return [] if v is None else cast(list[str], v)
+
     completed_at: datetime | None = None
     created_at: datetime
