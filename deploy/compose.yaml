@@ -1,0 +1,23 @@
+# Production on Dokploy (one compose app: web + api). Images come from GHCR;
+# CI pushes :main and :sha-<commit>, then calls the Dokploy deploy webhook.
+# Roll back by setting IMAGE_TAG=sha-<good commit> in Dokploy and redeploying.
+# Variables (DATABASE_URL, ...) are set in Dokploy, never in this file.
+services:
+  web:
+    image: ghcr.io/2k4sm/todo-web:${IMAGE_TAG:-main}
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: api:8000
+      API_INTERNAL_URL: http://api:8000
+    depends_on: [api]
+    mem_limit: 256m
+  api:
+    image: ghcr.io/2k4sm/todo-api:${IMAGE_TAG:-main}
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: ${DATABASE_URL}
+      NEON_AUTH_BASE_URL: ${NEON_AUTH_BASE_URL:-}
+    mem_limit: 256m

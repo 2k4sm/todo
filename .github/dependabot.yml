@@ -1,0 +1,24 @@
+# One grouped PR per ecosystem per week for minor/patch updates; majors come
+# one by one (they need a real review).
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /apps/api
+    schedule: { interval: weekly }
+    groups:
+      api-minor-patch: { update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /apps/web
+    schedule: { interval: weekly }
+    groups:
+      web-minor-patch: { update-types: [minor, patch] }
+  - package-ecosystem: docker
+    directories: [/apps/api, /apps/web]
+    schedule: { interval: weekly }
+    groups:
+      images: { update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }

@@ -1,0 +1,16 @@
+# Delete the PR's Neon branch when the pull request closes.
+name: neon-cleanup
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: read
+jobs:
+  delete-branch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: neondatabase/delete-branch-action@v3.2.1
+        with:
+          project_id: ${{ vars.NEON_PROJECT_ID }}
+          branch: preview/pr-${{ github.event.pull_request.number }}
+          api_key: ${{ secrets.NEON_API_KEY }}

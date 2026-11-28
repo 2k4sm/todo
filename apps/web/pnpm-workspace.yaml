@@ -1,0 +1,7 @@
+# pnpm settings for apps/web.
+# Supply-chain safety: never install a package version younger than 3 days
+# (most malicious releases are caught and pulled within hours), and run
+# install scripts only for packages listed here.
+minimumReleaseAge: 4320
+allowBuilds:
+  lefthook: true

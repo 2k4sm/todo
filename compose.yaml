@@ -1,0 +1,14 @@
+# Local: run both containers as production does (`docker compose up --build`).
+# Day-to-day development uses `just dev` instead.
+services:
+  api:
+    build: apps/api
+    env_file: .env
+    ports: ["8000:8000"]
+  web:
+    build: apps/web
+    environment:
+      API_UPSTREAM: api:8000
+      API_INTERNAL_URL: http://api:8000
+    ports: ["8080:80"]
+    depends_on: [api]

@@ -1,0 +1,4 @@
+async def test_healthz(client) -> None:
+    response = await client.get("/api/healthz")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}

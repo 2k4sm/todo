@@ -1,0 +1,15 @@
+# Pre-commit hooks (installed by `just setup`): format and lint the staged files
+# the same way CI checks them, so nobody pushes a red build by accident.
+pre-commit:
+  parallel: true
+  commands:
+    api:
+      root: "apps/api/"
+      glob: "*.py"
+      run: uv run ruff check --fix {staged_files} && uv run ruff format {staged_files}
+      stage_fixed: true
+    web:
+      root: "apps/web/"
+      glob: "*.{ts,tsx,js,mjs,json,css}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true

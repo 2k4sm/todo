@@ -1,0 +1,66 @@
+[project]
+name = "todo-api"
+version = "0.1.0"
+description = "A fast, clean web app for tracking your own tasks, with per-user accounts."
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.55.0",
+    "sqlmodel==0.0.50",
+    "alembic==1.20.1",
+    "asyncpg==0.32.0",
+    "greenlet==3.5.6",
+    "pydantic-settings==2.16.3",
+    "pyjwt==2.15.1",
+    "cryptography==50.0.2",
+    "httpx==0.29.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "polyfactory==3.5.0",
+    "ruff==0.17.6",
+    "ty==0.0.112",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "todo"
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "PT", "SIM", "ANN"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ANN"]
+"migrations/**" = ["ANN", "N"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
