@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import cast
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class TaskCreate(BaseModel):
@@ -22,6 +22,7 @@ class TaskUpdate(BaseModel):
 
 
 class TaskRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     user_id: str
     title: str
