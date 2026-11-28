@@ -105,11 +105,8 @@ export interface components {
             due_at?: string | null;
             /** Priority */
             priority: number;
-            /**
-             * Tags
-             * @default []
-             */
-            tags: string[];
+            /** Tags */
+            tags?: string[];
             /** Completed At */
             completed_at?: string | null;
             /**

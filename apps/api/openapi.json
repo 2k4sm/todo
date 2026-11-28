@@ -349,8 +349,7 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Tags",
-            "default": []
+            "title": "Tags"
           },
           "completed_at": {
             "anyOf": [
