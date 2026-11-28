@@ -9,6 +9,7 @@ from todo.core.config import get_settings
 from todo.core.errors import register_error_handlers
 from todo.core.logging import configure_logging
 from todo.modules.health.router import router as health_router
+from todo.modules.tasks.router import router as tasks_router
 
 
 def create_app() -> FastAPI:
@@ -23,6 +24,7 @@ def create_app() -> FastAPI:
     register_error_handlers(app)
     # One line per feature module, all under /api.
     app.include_router(health_router, prefix="/api")
+    app.include_router(tasks_router, prefix="/api")
     return app
 
 
