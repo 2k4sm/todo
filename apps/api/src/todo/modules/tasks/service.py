@@ -13,7 +13,7 @@ class TaskService:
         task = Task(user_id=user.id, **data.model_dump())
         return await self.repo.create(task)
 
-    async def list(self, user: User) -> list[Task]:
+    async def list_tasks(self, user: User) -> list[Task]:
         return await self.repo.list_for_user(user.id)
 
     async def get(self, user: User, task_id: int) -> Task:

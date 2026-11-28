@@ -20,7 +20,7 @@ async def create_task(
     user: CurrentUser,
     session: AsyncSession = Depends(get_session),  # noqa: B008
 ) -> TaskRead:
-    return await _service(session).create(user, data)  # type: ignore[return-value]
+    return TaskRead.model_validate(await _service(session).create(user, data))
 
 
 @router.get("/tasks", response_model=list[TaskRead])
@@ -28,7 +28,7 @@ async def list_tasks(
     user: CurrentUser,
     session: AsyncSession = Depends(get_session),  # noqa: B008
 ) -> list[TaskRead]:
-    return await _service(session).list(user)  # type: ignore[return-value]
+    return [TaskRead.model_validate(t) for t in await _service(session).list_tasks(user)]
 
 
 @router.get("/tasks/{task_id}", response_model=TaskRead)
@@ -37,7 +37,7 @@ async def get_task(
     user: CurrentUser,
     session: AsyncSession = Depends(get_session),  # noqa: B008
 ) -> TaskRead:
-    return await _service(session).get(user, task_id)  # type: ignore[return-value]
+    return TaskRead.model_validate(await _service(session).get(user, task_id))
 
 
 @router.patch("/tasks/{task_id}", response_model=TaskRead)
@@ -47,7 +47,7 @@ async def update_task(
     user: CurrentUser,
     session: AsyncSession = Depends(get_session),  # noqa: B008
 ) -> TaskRead:
-    return await _service(session).update(user, task_id, data)  # type: ignore[return-value]
+    return TaskRead.model_validate(await _service(session).update(user, task_id, data))
 
 
 @router.delete("/tasks/{task_id}", status_code=204)

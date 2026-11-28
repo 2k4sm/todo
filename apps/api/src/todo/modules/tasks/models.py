@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import Column
 from sqlalchemy.dialects.postgresql import ARRAY, TEXT
@@ -14,4 +14,4 @@ class Task(SQLModel, table=True):
     priority: int = 0
     tags: list[str] = Field(default_factory=list, sa_column=Column(ARRAY(TEXT), default=[]))
     completed_at: datetime | None = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
