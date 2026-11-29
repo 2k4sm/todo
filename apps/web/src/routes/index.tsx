@@ -26,7 +26,8 @@ export function Today() {
   });
   const [title, setTitle] = useState("");
   const create = useMutation({
-    mutationFn: async (t: string) => (await api.POST("/api/tasks", { body: { title: t, priority: 0, tags: [] } })).data,
+    mutationFn: async (t: string) =>
+      (await api.POST("/api/tasks", { body: { title: t, priority: 0, tags: [] } })).data,
     onMutate: async (t) => {
       await qc.cancelQueries({ queryKey: ["tasks"] });
       const prev = qc.getQueryData<Task[]>(["tasks"]);
@@ -94,7 +95,10 @@ export function Today() {
       )}
       {isError && (
         <div className="text-destructive">
-          Couldn't load tasks. Try again. <button onClick={() => refetch()}>Retry</button>
+          Couldn't load tasks. Try again.{" "}
+          <button type="button" onClick={() => refetch()}>
+            Retry
+          </button>
         </div>
       )}
       {!isPending && open.length === 0 && (
