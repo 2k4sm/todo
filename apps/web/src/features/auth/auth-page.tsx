@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getAuth, safeRedirect } from "@/lib/auth/client";
+import { clearAccessToken, getAuth, safeRedirect } from "@/lib/auth/client";
 
 type Mode = "sign-in" | "sign-up";
 
@@ -65,6 +65,7 @@ export function AuthPage({ mode, redirectTo }: { mode: Mode; redirectTo: string 
         );
         return;
       }
+      clearAccessToken();
       navigate({ href: safeRedirect(redirectTo) });
     } catch (thrown) {
       if (thrown instanceof AuthApiError && (thrown.status === 400 || thrown.status === 401)) {

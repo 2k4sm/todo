@@ -49,6 +49,11 @@ export async function getAccessToken(): Promise<string | null> {
   }
 }
 
+/** Drop the cached JWT (sign-in as another user, sign-out). */
+export function clearAccessToken(): void {
+  cached = null;
+}
+
 /** Only allow same-app paths after sign-in (no open redirects). */
 export function safeRedirect(value: string | undefined): string {
   if (!value?.startsWith("/") || value.startsWith("//")) return "/";

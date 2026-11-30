@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { getAuth } from "@/lib/auth/client";
+import { clearAccessToken, getAuth } from "@/lib/auth/client";
 
 export const Route = createFileRoute("/_app")({
   beforeLoad: async ({ context, location }) => {
@@ -25,6 +25,7 @@ function AppLayout() {
 
   async function signOut() {
     await getAuth()?.signOut();
+    clearAccessToken();
     await navigate({ href: "/login" });
   }
 
