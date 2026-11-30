@@ -26,6 +26,25 @@
         }
       }
     },
+    "/api/config": {
+      "get": {
+        "summary": "Read Config",
+        "description": "Runtime config for the web app (public values only).",
+        "operationId": "read_config_api_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigRead"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/tasks": {
       "get": {
         "summary": "List Tasks",
@@ -228,6 +247,24 @@
   },
   "components": {
     "schemas": {
+      "ConfigRead": {
+        "properties": {
+          "neon_auth_base_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neon Auth Base Url"
+          }
+        },
+        "type": "object",
+        "title": "ConfigRead",
+        "description": "Public runtime configuration the browser needs before sign-in.\n\nOnly values that are safe to expose belong here. The Neon Auth base URL is\npublic: the browser has to call it to sign a user in."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
