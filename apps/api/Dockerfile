@@ -1,6 +1,6 @@
 # apps/api: FastAPI on uvicorn. Built for linux/arm64 (the Pi) and amd64 in CI.
-FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
-FROM python:3.14-slim AS build
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
+FROM python:3.15-slim AS build
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -9,7 +9,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
 RUN uv sync --frozen --no-dev
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
 COPY --from=build --chown=app:app /app /app
